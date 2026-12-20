@@ -34,11 +34,6 @@ function apiUrl(path: string): string {
   return `${API_BASE}${path}`
 }
 
-function greyToCss(level: number): string {
-  const value = Math.round((Math.max(0, Math.min(15, level)) / 15) * 255)
-  return `rgb(${Math.round(value * 0.72)}, ${value}, ${Math.round(value * 0.72)})`
-}
-
 function readStoredToken(): string {
   return window.localStorage.getItem(TOKEN_KEY)?.trim() ?? ''
 }
@@ -125,12 +120,6 @@ function renderView(
     node.style.top = `${box.yPosition}px`
     node.style.width = `${box.width}px`
     node.style.height = `${box.height}px`
-    const borderWidth = box.borderWidth ?? 0
-    if (borderWidth > 0) {
-      node.style.border = `${borderWidth}px solid ${greyToCss(box.borderColor ?? 12)}`
-      node.style.borderRadius = `${box.borderRadius ?? 0}px`
-    }
-    if (box.paddingLength) node.style.padding = `${box.paddingLength}px`
     node.textContent = payload[box.containerName as keyof WidgetPayload] ?? ''
     stage.append(node)
   }

@@ -1,3 +1,5 @@
+import { getTextWidth, pxTruncate } from '@evenrealities/pretext'
+
 export type WidgetPayload = {
   date: string
   cardEvents: string
@@ -83,13 +85,13 @@ export const sampleTasks: AgendaTask[] = [
 ]
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
-const BOX_INSET = 5
-const CARD_WIDTH = 336 - BOX_INSET * 2
-const EXPANDED_EVENTS_WIDTH = 324 - BOX_INSET * 2
-const EXPANDED_TASKS_WIDTH = 220 - BOX_INSET * 2
-const CARD_EVENT_LINES = 4
-const CARD_TASK_LINES = 4
-const EXPANDED_LINES = 9
+const BOX_SAFE = 8
+const CARD_WIDTH = 336 - BOX_SAFE
+const EXPANDED_EVENTS_WIDTH = 324 - BOX_SAFE
+const EXPANDED_TASKS_WIDTH = 220 - BOX_SAFE
+const CARD_EVENT_LINES = 3
+const CARD_TASK_LINES = 3
+const EXPANDED_LINES = 8
 
 export function utf8Bytes(text: string): number {
   return new TextEncoder().encode(text).length
@@ -107,26 +109,50 @@ export function truncateUtf8(text: string, maxBytes: number): string {
   return out + ellipsis
 }
 
-function charWidth(char: string): number {
-  return char.charCodeAt(0) > 0x7f ? 20 : 11
-}
-
 export function textWidth(text: string): number {
-  let width = 0
-  for (const char of text) width += charWidth(char)
-  return width
+  return getTextWidth(text)
 }
 
 export function fitLine(text: string, maxWidth: number): string {
-  if (textWidth(text) <= maxWidth) return text
-  const ellipsis = '...'
-  const budget = Math.max(0, maxWidth - textWidth(ellipsis))
-  let out = ''
-  for (const char of text) {
-    if (textWidth(out + char) > budget) break
-    out += char
+  return pxTruncate(text, maxWidth)
+}
+
+function fillRule(width: number): string {
+  let rule = ''
+  while (textWidth(`${rule}─`) <= width) rule += '─'
+  return rule
+}
+
+function boxTop(width: number, title = ''): string {
+  const left = title ? `╭${title} ` : '╭'
+  const right = '╮'
+  return `${left}${fillRule(width - textWidth(left) - textWidth(right))}${right}`
+}
+
+function boxBottom(width: number): string {
+  return `╰${fillRule(width - textWidth('╰') - textWidth('╯'))}╯`
+}
+
+function boxLine(content: string, width: number, pad: boolean): string {
+  const inner = Math.max(0, width - textWidth('│') - textWidth('│'))
+  let line = `│${content ? fitLine(content, inner) : ''}`
+  if (!pad) return `${line}│`
+  while (textWidth(`${line} │`) <= width) line += ' '
+  return `${line}│`
+}
+
+function boxedText(lines: string[], width: number, innerLines: number, title = ''): string {
+  const build = (count: number, pad: boolean) => {
+    const body = Array.from({ length: count }, (_, index) => boxLine(lines[index] ?? '', width, pad))
+    return [boxTop(width, title), ...body, boxBottom(width)].join('\n')
   }
-  return `${out}${ellipsis}`
+  for (const pad of [true, false]) {
+    for (let count = innerLines; count >= 1; count -= 1) {
+      const text = build(count, pad)
+      if (utf8Bytes(text) <= 512) return text
+    }
+  }
+  return truncateUtf8(build(1, false), 512)
 }
 
 function seoulParts(date = new Date()): { month: number; day: number; weekday: string } {
@@ -184,10 +210,10 @@ export function buildDisconnectedPayload(message: string, date = new Date()): Wi
   const hint = truncateUtf8(message, 512)
   return {
     date: truncateUtf8(formatDateLabel(date), 512),
-    cardEvents: 'Google 연결 필요',
-    cardTasks: fitLine(hint, CARD_WIDTH),
-    expandedEvents: 'Google 연결 필요',
-    expandedTasks: fitLine(hint, EXPANDED_TASKS_WIDTH),
+    cardEvents: boxedText(['Google 연결 필요'], CARD_WIDTH, CARD_EVENT_LINES, formatDateLabel(date)),
+    cardTasks: boxedText([hint], CARD_WIDTH, CARD_TASK_LINES, '할 일'),
+    expandedEvents: boxedText(['Google 연결 필요'], EXPANDED_EVENTS_WIDTH, EXPANDED_LINES),
+    expandedTasks: boxedText([hint], EXPANDED_TASKS_WIDTH, EXPANDED_LINES),
   }
 }
 
@@ -200,21 +226,24 @@ export function buildPayload(
   const todayEvents = events.filter((event) => event.dateKey === todayKey)
   const todayTasks = tasks.filter((task) => task.dateKey <= todayKey)
   const upcomingTasks = tasks.filter((task) => task.dateKey >= todayKey)
+  const cardInner = CARD_WIDTH - textWidth('│') * 2
+  const expandedEventsInner = EXPANDED_EVENTS_WIDTH - textWidth('│') * 2
+  const expandedTasksInner = EXPANDED_TASKS_WIDTH - textWidth('│') * 2
   const cardEventLines = (todayEvents.length ? todayEvents : [{ date: '', dateKey: todayKey, time: '', title: '오늘 일정 없음' }])
-    .map((event) => (event.time ? formatCardEventLine(event, CARD_WIDTH) : fitLine(event.title, CARD_WIDTH)))
+    .map((event) => (event.time ? formatCardEventLine(event, cardInner) : fitLine(event.title, cardInner)))
   const expandedEventLines = (events.length ? events : [{ date: '', dateKey: todayKey, time: '', title: '다가오는 일정 없음' }])
-    .map((event) => (event.time ? formatExpandedEventLine(event, EXPANDED_EVENTS_WIDTH) : fitLine(event.title, EXPANDED_EVENTS_WIDTH)))
+    .map((event) => (event.time ? formatExpandedEventLine(event, expandedEventsInner) : fitLine(event.title, expandedEventsInner)))
   const cardTaskLines = (todayTasks.length ? todayTasks : [{ date: '', dateKey: todayKey, title: '할 일 없음', overdue: false }])
-    .map((task) => (task.date ? formatCardTaskLine(task, CARD_WIDTH) : fitLine(task.title, CARD_WIDTH)))
+    .map((task) => (task.date ? formatCardTaskLine(task, cardInner) : fitLine(task.title, cardInner)))
   const expandedTaskLines = (upcomingTasks.length ? upcomingTasks : [{ date: '', dateKey: todayKey, title: '다가오는 할 일 없음', overdue: false }])
-    .map((task) => (task.date ? formatExpandedTaskLine(task, EXPANDED_TASKS_WIDTH) : fitLine(task.title, EXPANDED_TASKS_WIDTH)))
+    .map((task) => (task.date ? formatExpandedTaskLine(task, expandedTasksInner) : fitLine(task.title, expandedTasksInner)))
 
   return {
     date: truncateUtf8(formatDateLabel(date), 512),
-    cardEvents: joinLines(visibleLines(cardEventLines, CARD_EVENT_LINES, CARD_WIDTH)),
-    cardTasks: joinLines(visibleLines(cardTaskLines, CARD_TASK_LINES, CARD_WIDTH)),
-    expandedEvents: joinLines(fitScreenLines(expandedEventLines, EXPANDED_LINES)),
-    expandedTasks: joinLines(fitScreenLines(expandedTaskLines, EXPANDED_LINES)),
+    cardEvents: boxedText(visibleLines(cardEventLines, CARD_EVENT_LINES, cardInner), CARD_WIDTH, CARD_EVENT_LINES, formatDateLabel(date)),
+    cardTasks: boxedText(visibleLines(cardTaskLines, CARD_TASK_LINES, cardInner), CARD_WIDTH, CARD_TASK_LINES, '할 일'),
+    expandedEvents: boxedText(fitScreenLines(expandedEventLines, EXPANDED_LINES), EXPANDED_EVENTS_WIDTH, EXPANDED_LINES),
+    expandedTasks: boxedText(fitScreenLines(expandedTaskLines, EXPANDED_LINES), EXPANDED_TASKS_WIDTH, EXPANDED_LINES),
   }
 }
 
