@@ -202,10 +202,6 @@ function fitScreenLines(lines: string[], maxLines: number): string[] {
   return lines.slice(0, maxLines)
 }
 
-function joinLines(lines: string[], maxBytes = 512): string {
-  return truncateUtf8(lines.join('\n'), maxBytes)
-}
-
 export function buildDisconnectedPayload(message: string, date = new Date()): WidgetPayload {
   const hint = truncateUtf8(message, 512)
   return {
