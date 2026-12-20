@@ -2,10 +2,21 @@
   "package_id": "com.evenrealities.today",
   "edition": "202601",
   "name": "오늘",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_sdk_version": "0.0.16",
   "min_app_version": "2.5.0",
   "entrypoint": "index.html",
-  "permissions": [],
-  "supported_languages": ["ko", "en"]
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "오늘 일정과 할 일을 서버에서 가져옵니다.",
+      "whitelist": [
+        "https://today-glasses.onrender.com"
+      ]
+    }
+  ],
+  "supported_languages": [
+    "ko",
+    "en"
+  ]
 }

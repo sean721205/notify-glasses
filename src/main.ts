@@ -18,6 +18,10 @@ type LayoutView = {
     yPosition: number
     width: number
     height: number
+    borderWidth?: number
+    borderColor?: number
+    borderRadius?: number
+    paddingLength?: number
   }>
 }
 
@@ -28,6 +32,11 @@ type WidgetLayout = {
 
 function apiUrl(path: string): string {
   return `${API_BASE}${path}`
+}
+
+function greyToCss(level: number): string {
+  const value = Math.round((Math.max(0, Math.min(15, level)) / 15) * 255)
+  return `rgb(${Math.round(value * 0.72)}, ${value}, ${Math.round(value * 0.72)})`
 }
 
 function readStoredToken(): string {
@@ -116,6 +125,12 @@ function renderView(
     node.style.top = `${box.yPosition}px`
     node.style.width = `${box.width}px`
     node.style.height = `${box.height}px`
+    const borderWidth = box.borderWidth ?? 0
+    if (borderWidth > 0) {
+      node.style.border = `${borderWidth}px solid ${greyToCss(box.borderColor ?? 12)}`
+      node.style.borderRadius = `${box.borderRadius ?? 0}px`
+    }
+    if (box.paddingLength) node.style.padding = `${box.paddingLength}px`
     node.textContent = payload[box.containerName as keyof WidgetPayload] ?? ''
     stage.append(node)
   }
@@ -144,11 +159,11 @@ function renderSettings(agenda: TodayResponse): void {
   badgeEl.textContent = agenda.source === 'google' ? 'Google 연결됨' : '연결 필요'
   dateEl.textContent = agenda.payload.date
   eventsEl.innerHTML = agenda.events.length
-    ? agenda.events.map((event) => `<li><span>${escapeHtml(event.time)}</span>${escapeHtml(event.title)}</li>`).join('')
-    : '<li>오늘 일정 없음</li>'
+    ? agenda.events.map((event) => `<li><span>${escapeHtml(`${event.date} ${event.time}`)}</span>${escapeHtml(event.title)}</li>`).join('')
+    : '<li>다가오는 일정 없음</li>'
   tasksEl.innerHTML = agenda.tasks.length
-    ? agenda.tasks.map((task) => `<li class="${task.overdue ? 'overdue' : ''}">${task.overdue ? '기한 지남 · ' : ''}${escapeHtml(task.title)}</li>`).join('')
-    : '<li>오늘 할 일 없음</li>'
+    ? agenda.tasks.map((task) => `<li class="${task.overdue ? 'overdue' : ''}"><span>${escapeHtml(task.date)}</span>${task.overdue ? '기한 지남 · ' : ''}${escapeHtml(task.title)}</li>`).join('')
+    : '<li>다가오는 할 일 없음</li>'
 
   const needsToken = agenda.message.includes('연결 토큰')
   pairEl.toggleAttribute('hidden', !needsToken)

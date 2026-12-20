@@ -2,41 +2,94 @@ export type WidgetPayload = {
   date: string
   cardEvents: string
   cardTasks: string
-  eventsTitle: string
-  tasksTitle: string
   expandedEvents: string
   expandedTasks: string
 }
 
 export type AgendaEvent = {
+  date: string
+  dateKey: string
   time: string
   title: string
 }
 
 export type AgendaTask = {
+  date: string
+  dateKey: string
   title: string
   overdue: boolean
 }
 
+function seoulDateKey(date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date)
+}
+
+function addSeoulDays(dateKey: string, days: number): string {
+  const next = new Date(`${dateKey}T12:00:00+09:00`)
+  next.setUTCDate(next.getUTCDate() + days)
+  return seoulDateKey(next)
+}
+
+export function formatEventDate(dateKey: string, todayKey = seoulDateKey()): string {
+  const [year, month, day] = dateKey.split('-')
+  const label = `${Number(month)}/${Number(day)}`
+  return year === todayKey.slice(0, 4) ? label : `${year.slice(2)}/${label}`
+}
+
+function sampleEvent(offsetDays: number, time: string, title: string): AgendaEvent {
+  const dateKey = addSeoulDays(seoulDateKey(), offsetDays)
+  return { date: formatEventDate(dateKey), dateKey, time, title }
+}
+
+function sampleTask(offsetDays: number, title: string): AgendaTask {
+  const todayKey = seoulDateKey()
+  const dateKey = addSeoulDays(todayKey, offsetDays)
+  return {
+    date: formatEventDate(dateKey, todayKey),
+    dateKey,
+    title,
+    overdue: dateKey < todayKey,
+  }
+}
+
 export const sampleEvents: AgendaEvent[] = [
-  { time: '09:00', title: '스탠드업' },
-  { time: '11:00', title: '디자인 리뷰' },
-  { time: '14:00', title: '1:1 미팅' },
-  { time: '16:30', title: '운동' },
+  sampleEvent(0, '09:00', '스탠드업'),
+  sampleEvent(0, '16:30', '운동'),
+  sampleEvent(1, '11:00', '디자인 리뷰'),
+  sampleEvent(1, '14:00', '1:1 미팅'),
+  sampleEvent(2, '종일', '워크숍'),
+  sampleEvent(3, '10:00', '치과'),
+  sampleEvent(4, '19:00', '저녁 약속'),
+  sampleEvent(6, '09:30', '출장'),
+  sampleEvent(8, '13:00', '점검'),
 ]
 
 export const sampleTasks: AgendaTask[] = [
-  { title: '우유 사기', overdue: false },
-  { title: 'PR 리뷰', overdue: false },
-  { title: '어제 보고서', overdue: true },
+  sampleTask(-1, '어제 보고서'),
+  sampleTask(0, '우유 사기'),
+  sampleTask(0, 'PR 리뷰'),
+  sampleTask(1, '장보기'),
+  sampleTask(2, '택배 보내기'),
+  sampleTask(3, '약 사기'),
+  sampleTask(5, '운동 기록'),
+  sampleTask(7, '내일 준비'),
+  sampleTask(10, '정기 점검'),
+  sampleTask(12, '연말 정리'),
 ]
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
-const CARD_WIDTH = 328
-const EXPANDED_WIDTH = 264
-const CARD_EVENT_LINES = 3
-const CARD_TASK_LINES = 3
-const EXPANDED_LINES = 7
+const BOX_INSET = 5
+const CARD_WIDTH = 336 - BOX_INSET * 2
+const EXPANDED_EVENTS_WIDTH = 324 - BOX_INSET * 2
+const EXPANDED_TASKS_WIDTH = 220 - BOX_INSET * 2
+const CARD_EVENT_LINES = 4
+const CARD_TASK_LINES = 4
+const EXPANDED_LINES = 9
 
 export function utf8Bytes(text: string): number {
   return new TextEncoder().encode(text).length
@@ -95,12 +148,21 @@ export function formatDateLabel(date = new Date()): string {
   return `${month}/${day} ${weekday}`
 }
 
-function formatEventLine(event: AgendaEvent, maxWidth: number): string {
+function formatCardEventLine(event: AgendaEvent, maxWidth: number): string {
   return fitLine(`${event.time} ${event.title}`.trim(), maxWidth)
 }
 
-function formatTaskLine(task: AgendaTask, maxWidth: number): string {
+function formatExpandedEventLine(event: AgendaEvent, maxWidth: number): string {
+  return fitLine(`${event.date} ${event.time} ${event.title}`.trim(), maxWidth)
+}
+
+function formatCardTaskLine(task: AgendaTask, maxWidth: number): string {
   return fitLine(task.overdue ? `! ${task.title}` : `- ${task.title}`, maxWidth)
+}
+
+function formatExpandedTaskLine(task: AgendaTask, maxWidth: number): string {
+  const mark = task.overdue ? '! ' : ''
+  return fitLine(`${task.date} ${mark}${task.title}`.trim(), maxWidth)
 }
 
 function visibleLines(lines: string[], maxLines: number, maxWidth: number): string[] {
@@ -108,6 +170,10 @@ function visibleLines(lines: string[], maxLines: number, maxWidth: number): stri
   const kept = lines.slice(0, Math.max(0, maxLines - 1))
   kept.push(fitLine(`+${lines.length - kept.length}개`, maxWidth))
   return kept
+}
+
+function fitScreenLines(lines: string[], maxLines: number): string[] {
+  return lines.slice(0, maxLines)
 }
 
 function joinLines(lines: string[], maxBytes = 512): string {
@@ -118,12 +184,10 @@ export function buildDisconnectedPayload(message: string, date = new Date()): Wi
   const hint = truncateUtf8(message, 512)
   return {
     date: truncateUtf8(formatDateLabel(date), 512),
-    eventsTitle: '오늘 일정',
-    tasksTitle: '할 일',
     cardEvents: 'Google 연결 필요',
     cardTasks: fitLine(hint, CARD_WIDTH),
     expandedEvents: 'Google 연결 필요',
-    expandedTasks: fitLine(hint, EXPANDED_WIDTH),
+    expandedTasks: fitLine(hint, EXPANDED_TASKS_WIDTH),
   }
 }
 
@@ -132,23 +196,25 @@ export function buildPayload(
   tasks: AgendaTask[],
   date = new Date(),
 ): WidgetPayload {
-  const cardEventLines = (events.length ? events : [{ time: '', title: '오늘 일정 없음' }])
-    .map((event) => (event.time ? formatEventLine(event, CARD_WIDTH) : fitLine(event.title, CARD_WIDTH)))
-  const expandedEventLines = (events.length ? events : [{ time: '', title: '오늘 일정 없음' }])
-    .map((event) => (event.time ? formatEventLine(event, EXPANDED_WIDTH) : fitLine(event.title, EXPANDED_WIDTH)))
-  const cardTaskLines = (tasks.length ? tasks : [{ title: '할 일 없음', overdue: false }])
-    .map((task) => (tasks.length ? formatTaskLine(task, CARD_WIDTH) : fitLine(task.title, CARD_WIDTH)))
-  const expandedTaskLines = (tasks.length ? tasks : [{ title: '할 일 없음', overdue: false }])
-    .map((task) => (tasks.length ? formatTaskLine(task, EXPANDED_WIDTH) : fitLine(task.title, EXPANDED_WIDTH)))
+  const todayKey = seoulDateKey(date)
+  const todayEvents = events.filter((event) => event.dateKey === todayKey)
+  const todayTasks = tasks.filter((task) => task.dateKey <= todayKey)
+  const upcomingTasks = tasks.filter((task) => task.dateKey >= todayKey)
+  const cardEventLines = (todayEvents.length ? todayEvents : [{ date: '', dateKey: todayKey, time: '', title: '오늘 일정 없음' }])
+    .map((event) => (event.time ? formatCardEventLine(event, CARD_WIDTH) : fitLine(event.title, CARD_WIDTH)))
+  const expandedEventLines = (events.length ? events : [{ date: '', dateKey: todayKey, time: '', title: '다가오는 일정 없음' }])
+    .map((event) => (event.time ? formatExpandedEventLine(event, EXPANDED_EVENTS_WIDTH) : fitLine(event.title, EXPANDED_EVENTS_WIDTH)))
+  const cardTaskLines = (todayTasks.length ? todayTasks : [{ date: '', dateKey: todayKey, title: '할 일 없음', overdue: false }])
+    .map((task) => (task.date ? formatCardTaskLine(task, CARD_WIDTH) : fitLine(task.title, CARD_WIDTH)))
+  const expandedTaskLines = (upcomingTasks.length ? upcomingTasks : [{ date: '', dateKey: todayKey, title: '다가오는 할 일 없음', overdue: false }])
+    .map((task) => (task.date ? formatExpandedTaskLine(task, EXPANDED_TASKS_WIDTH) : fitLine(task.title, EXPANDED_TASKS_WIDTH)))
 
   return {
     date: truncateUtf8(formatDateLabel(date), 512),
-    eventsTitle: events.length ? `일정 ${events.length}` : '오늘 일정',
-    tasksTitle: tasks.length ? `할 일 ${tasks.length}` : '할 일',
     cardEvents: joinLines(visibleLines(cardEventLines, CARD_EVENT_LINES, CARD_WIDTH)),
     cardTasks: joinLines(visibleLines(cardTaskLines, CARD_TASK_LINES, CARD_WIDTH)),
-    expandedEvents: joinLines(visibleLines(expandedEventLines, EXPANDED_LINES, EXPANDED_WIDTH)),
-    expandedTasks: joinLines(visibleLines(expandedTaskLines, EXPANDED_LINES, EXPANDED_WIDTH)),
+    expandedEvents: joinLines(fitScreenLines(expandedEventLines, EXPANDED_LINES)),
+    expandedTasks: joinLines(fitScreenLines(expandedTaskLines, EXPANDED_LINES)),
   }
 }
 
@@ -161,10 +227,8 @@ export function buildDefaultPayload(): WidgetPayload {
     date: '12/19 토',
     cardEvents: '09:00 회의',
     cardTasks: '- 우유 사기',
-    eventsTitle: '일정',
-    tasksTitle: '할 일',
-    expandedEvents: '09:00 회의',
-    expandedTasks: '- 우유 사기',
+    expandedEvents: '12/19 09:00 회의',
+    expandedTasks: '12/19 우유 사기',
   }
 }
 

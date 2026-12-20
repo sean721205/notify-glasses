@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import {
   buildDisconnectedPayload,
   buildPayload,
+  formatEventDate,
   sampleEvents,
   sampleTasks,
   type AgendaEvent,
@@ -239,17 +240,17 @@ function eventTime(event: GoogleEvent): string {
   return '종일'
 }
 
-function isDueTodayOrEarlier(due: string | undefined, today: string): boolean {
-  if (!due) return false
-  return due.slice(0, 10) <= today
+function eventDateKey(event: GoogleEvent): string {
+  if (event.start?.date) return event.start.date
+  if (event.start?.dateTime) return seoulDateKey(new Date(event.start.dateTime))
+  return seoulDateKey()
 }
 
 async function loadGoogleAgenda(token: string): Promise<TodayResponse> {
   const today = seoulDateKey()
   const timeMin = new Date(`${today}T00:00:00+09:00`).toISOString()
-  const timeMax = new Date(`${today}T23:59:59.999+09:00`).toISOString()
   const eventsResponse = await googleGet<{ items?: GoogleEvent[] }>(
-    `/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=12&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`,
+    `/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=20&timeMin=${encodeURIComponent(timeMin)}`,
     token,
   )
   const lists = await googleGet<{ items?: GoogleList[] }>('/tasks/v1/users/@me/lists', token)
@@ -264,18 +265,32 @@ async function loadGoogleAgenda(token: string): Promise<TodayResponse> {
 
   const events: AgendaEvent[] = (eventsResponse.items ?? [])
     .filter((event) => event.summary)
-    .slice(0, 8)
-    .map((event) => ({ time: eventTime(event), title: event.summary ?? '' }))
+    .map((event, index) => {
+      const dateKey = eventDateKey(event)
+      return {
+        date: formatEventDate(dateKey, today),
+        dateKey,
+        time: eventTime(event),
+        title: event.summary ?? '',
+        index,
+      }
+    })
+    .sort((left, right) => left.dateKey.localeCompare(right.dateKey) || left.index - right.index)
+    .map(({ index: _index, ...event }) => event)
 
   const tasks: AgendaTask[] = taskGroups
     .flat()
-    .filter((task) => task.status !== 'completed' && task.title && isDueTodayOrEarlier(task.due, today))
+    .filter((task) => task.status !== 'completed' && task.title && task.due)
     .sort((left, right) => (left.due ?? '').localeCompare(right.due ?? ''))
-    .slice(0, 8)
-    .map((task) => ({
-      title: task.title ?? '',
-      overdue: (task.due ?? '').slice(0, 10) < today,
-    }))
+    .map((task) => {
+      const dateKey = (task.due ?? '').slice(0, 10)
+      return {
+        date: formatEventDate(dateKey, today),
+        dateKey,
+        title: task.title ?? '',
+        overdue: dateKey < today,
+      }
+    })
 
   return {
     connected: true,

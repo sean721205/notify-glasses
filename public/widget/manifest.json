@@ -14,8 +14,6 @@
       "date": "$.date",
       "cardEvents": "$.cardEvents",
       "cardTasks": "$.cardTasks",
-      "eventsTitle": "$.eventsTitle",
-      "tasksTitle": "$.tasksTitle",
       "expandedEvents": "$.expandedEvents",
       "expandedTasks": "$.expandedTasks"
     }
@@ -26,18 +24,14 @@
       "date": "12/19 토",
       "cardEvents": "09:00 회의",
       "cardTasks": "- 우유 사기",
-      "eventsTitle": "일정",
-      "tasksTitle": "할 일",
-      "expandedEvents": "09:00 회의",
-      "expandedTasks": "- 우유 사기"
+      "expandedEvents": "12/19 09:00 회의",
+      "expandedTasks": "12/19 우유 사기"
     }
   },
   "bindings": {
     "date": { "from": "data.date" },
     "cardEvents": { "from": "data.cardEvents" },
     "cardTasks": { "from": "data.cardTasks" },
-    "eventsTitle": { "from": "data.eventsTitle" },
-    "tasksTitle": { "from": "data.tasksTitle" },
     "expandedEvents": { "from": "data.expandedEvents" },
     "expandedTasks": { "from": "data.expandedTasks" }
   }
