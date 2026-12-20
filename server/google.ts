@@ -250,7 +250,7 @@ async function loadGoogleAgenda(token: string): Promise<TodayResponse> {
   const today = seoulDateKey()
   const timeMin = new Date(`${today}T00:00:00+09:00`).toISOString()
   const eventsResponse = await googleGet<{ items?: GoogleEvent[] }>(
-    `/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=20&timeMin=${encodeURIComponent(timeMin)}`,
+    `/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=40&timeMin=${encodeURIComponent(timeMin)}`,
     token,
   )
   const lists = await googleGet<{ items?: GoogleList[] }>('/tasks/v1/users/@me/lists', token)
