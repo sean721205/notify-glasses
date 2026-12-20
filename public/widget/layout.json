@@ -1,23 +1,32 @@
 {
   "card": {
-    "containerTotalNum": 2,
+    "containerTotalNum": 3,
     "textObject": [
       {
         "containerID": 1,
-        "containerName": "cardEvents",
-        "xPosition": 8,
-        "yPosition": 4,
-        "width": 336,
-        "height": 140,
+        "containerName": "date",
+        "xPosition": 12,
+        "yPosition": 6,
+        "width": 328,
+        "height": 28,
         "content": ""
       },
       {
         "containerID": 2,
+        "containerName": "cardEvents",
+        "xPosition": 12,
+        "yPosition": 40,
+        "width": 328,
+        "height": 112,
+        "content": ""
+      },
+      {
+        "containerID": 3,
         "containerName": "cardTasks",
-        "xPosition": 8,
-        "yPosition": 148,
-        "width": 336,
-        "height": 140,
+        "xPosition": 12,
+        "yPosition": 164,
+        "width": 328,
+        "height": 112,
         "content": ""
       }
     ],
@@ -30,18 +39,18 @@
         "containerID": 1,
         "containerName": "expandedEvents",
         "xPosition": 12,
-        "yPosition": 4,
+        "yPosition": 8,
         "width": 324,
-        "height": 280,
+        "height": 252,
         "content": ""
       },
       {
         "containerID": 2,
         "containerName": "expandedTasks",
         "xPosition": 344,
-        "yPosition": 4,
+        "yPosition": 8,
         "width": 220,
-        "height": 280,
+        "height": 252,
         "content": ""
       }
     ],
