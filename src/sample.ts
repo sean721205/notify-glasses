@@ -86,10 +86,10 @@ export const sampleTasks: AgendaTask[] = [
 ]
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
-const CARD_EVENTS_WIDTH = 190
-const CARD_TASKS_WIDTH = 126
-const EXPANDED_EVENTS_WIDTH = 324
-const EXPANDED_TASKS_WIDTH = 216
+const CARD_EVENTS_WIDTH = 158
+const CARD_TASKS_WIDTH = 158
+const EXPANDED_EVENTS_WIDTH = 270
+const EXPANDED_TASKS_WIDTH = 270
 const CARD_EVENT_LINES = 8
 const CARD_TASK_LINES = 8
 const EXPANDED_LINES = 9

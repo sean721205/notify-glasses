@@ -16,16 +16,16 @@
         "containerName": "cardEvents",
         "xPosition": 12,
         "yPosition": 40,
-        "width": 190,
+        "width": 158,
         "height": 224,
         "content": ""
       },
       {
         "containerID": 3,
         "containerName": "cardTasks",
-        "xPosition": 214,
+        "xPosition": 182,
         "yPosition": 40,
-        "width": 126,
+        "width": 158,
         "height": 224,
         "content": ""
       }
@@ -40,16 +40,16 @@
         "containerName": "expandedEvents",
         "xPosition": 12,
         "yPosition": 8,
-        "width": 324,
+        "width": 270,
         "height": 252,
         "content": ""
       },
       {
         "containerID": 2,
         "containerName": "expandedTasks",
-        "xPosition": 348,
+        "xPosition": 294,
         "yPosition": 8,
-        "width": 216,
+        "width": 270,
         "height": 252,
         "content": ""
       }
