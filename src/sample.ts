@@ -93,7 +93,7 @@ const CARD_EVENT_LINES = 4
 const CARD_TASK_LINES = 4
 const EXPANDED_LINES = 9
 const TASK_MARK = '□'
-const ALL_DAY_MARK = '●'
+const ALL_DAY_MARK = '•'
 
 export function utf8Bytes(text: string): number {
   return new TextEncoder().encode(text).length
