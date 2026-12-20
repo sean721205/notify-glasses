@@ -12,8 +12,7 @@
     },
     "responseMap": {
       "date": "$.date",
-      "cardEvents": "$.cardEvents",
-      "cardTasks": "$.cardTasks",
+      "cardBody": "$.cardBody",
       "expandedEvents": "$.expandedEvents",
       "expandedTasks": "$.expandedTasks"
     }
@@ -22,16 +21,14 @@
     "config": {},
     "response": {
       "date": "12/19 토",
-      "cardEvents": "09:00 회의",
-      "cardTasks": "□ 우유 사기",
+      "cardBody": "09:00 회의\n\n□ 우유 사기",
       "expandedEvents": "12/19 09:00 회의",
       "expandedTasks": "□ 12/19 우유 사기"
     }
   },
   "bindings": {
     "date": { "from": "data.date" },
-    "cardEvents": { "from": "data.cardEvents" },
-    "cardTasks": { "from": "data.cardTasks" },
+    "cardBody": { "from": "data.cardBody" },
     "expandedEvents": { "from": "data.expandedEvents" },
     "expandedTasks": { "from": "data.expandedTasks" }
   }

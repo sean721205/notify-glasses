@@ -1,6 +1,6 @@
 {
   "card": {
-    "containerTotalNum": 3,
+    "containerTotalNum": 2,
     "textObject": [
       {
         "containerID": 1,
@@ -13,19 +13,10 @@
       },
       {
         "containerID": 2,
-        "containerName": "cardEvents",
+        "containerName": "cardBody",
         "xPosition": 12,
         "yPosition": 40,
-        "width": 190,
-        "height": 224,
-        "content": ""
-      },
-      {
-        "containerID": 3,
-        "containerName": "cardTasks",
-        "xPosition": 214,
-        "yPosition": 40,
-        "width": 126,
+        "width": 328,
         "height": 224,
         "content": ""
       }

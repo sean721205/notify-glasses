@@ -2,8 +2,7 @@ import { getTextWidth, pxTruncate } from '@evenrealities/pretext'
 
 export type WidgetPayload = {
   date: string
-  cardEvents: string
-  cardTasks: string
+  cardBody: string
   expandedEvents: string
   expandedTasks: string
 }
@@ -86,12 +85,10 @@ export const sampleTasks: AgendaTask[] = [
 ]
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
-const CARD_EVENTS_WIDTH = 190
-const CARD_TASKS_WIDTH = 126
+const CARD_WIDTH = 328
 const EXPANDED_EVENTS_WIDTH = 270
 const EXPANDED_TASKS_WIDTH = 270
-const CARD_EVENT_LINES = 8
-const CARD_TASK_LINES = 8
+const CARD_BODY_LINES = 8
 const EXPANDED_LINES = 9
 const TASK_MARK = '□'
 const ALL_DAY_MARK = '•'
@@ -173,6 +170,18 @@ function visibleLines(lines: string[], maxLines: number, maxWidth: number): stri
   return kept
 }
 
+function combineCardLines(eventLines: string[], taskLines: string[], maxLines: number, maxWidth: number): string[] {
+  const events = eventLines.length ? eventLines : [fitLine('오늘 일정 없음', maxWidth)]
+  const tasks = taskLines.length ? taskLines : [fitLine('할 일 없음', maxWidth)]
+  const full = [...events, '', ...tasks]
+  if (full.length <= maxLines) return full
+
+  const maxEventLines = Math.max(1, maxLines - 2)
+  const shownEvents = visibleLines(events, maxEventLines, maxWidth)
+  const taskBudget = Math.max(1, maxLines - shownEvents.length - 1)
+  return [...shownEvents, '', ...visibleLines(tasks, taskBudget, maxWidth)]
+}
+
 function fitScreenLines(lines: string[], maxLines: number): string[] {
   return lines.slice(0, maxLines)
 }
@@ -181,8 +190,7 @@ export function buildDisconnectedPayload(message: string, date = new Date()): Wi
   const hint = truncateUtf8(message, 512)
   return {
     date: truncateUtf8(formatDateLabel(date), 512),
-    cardEvents: 'Google 연결 필요',
-    cardTasks: fitLine(hint, CARD_TASKS_WIDTH),
+    cardBody: joinLines(['Google 연결 필요', '', fitLine(hint, CARD_WIDTH)]),
     expandedEvents: 'Google 연결 필요',
     expandedTasks: fitLine(hint, EXPANDED_TASKS_WIDTH),
   }
@@ -200,20 +208,17 @@ export function buildPayload(
   const todayTasks = tasks.filter((task) => task.dateKey <= todayKey)
   const upcomingEvents = events.filter((event) => event.dateKey > todayKey)
   const upcomingTasks = tasks.filter((task) => task.dateKey > todayKey)
-  const cardEventLines = (todayEvents.length ? todayEvents : [{ date: '', dateKey: todayKey, time: '', title: '오늘 일정 없음' }])
-    .map((event) => (event.date || event.time ? formatCardEventLine(event, CARD_EVENTS_WIDTH) : fitLine(event.title, CARD_EVENTS_WIDTH)))
+  const cardEventLines = todayEvents.map((event) => formatCardEventLine(event, CARD_WIDTH))
   const expandedEventLines = upcomingEvents.length
     ? upcomingEvents.map((event) => formatExpandedEventLine(event, EXPANDED_EVENTS_WIDTH))
     : [fitLine('다가오는 일정 없음', EXPANDED_EVENTS_WIDTH)]
-  const cardTaskLines = (todayTasks.length ? todayTasks : [{ date: '', dateKey: todayKey, title: '할 일 없음', overdue: false }])
-    .map((task) => (task.date ? formatCardTaskLine(task, CARD_TASKS_WIDTH) : fitLine(task.title, CARD_TASKS_WIDTH)))
+  const cardTaskLines = todayTasks.map((task) => formatCardTaskLine(task, CARD_WIDTH))
   const expandedTaskLines = (upcomingTasks.length ? upcomingTasks : [{ date: '', dateKey: todayKey, title: '다가오는 할 일 없음', overdue: false }])
     .map((task) => (task.date ? formatExpandedTaskLine(task, EXPANDED_TASKS_WIDTH) : fitLine(task.title, EXPANDED_TASKS_WIDTH)))
 
   return {
     date: truncateUtf8(formatDateLabel(date), 512),
-    cardEvents: joinLines(visibleLines(cardEventLines, CARD_EVENT_LINES, CARD_EVENTS_WIDTH)),
-    cardTasks: joinLines(visibleLines(cardTaskLines, CARD_TASK_LINES, CARD_TASKS_WIDTH)),
+    cardBody: joinLines(combineCardLines(cardEventLines, cardTaskLines, CARD_BODY_LINES, CARD_WIDTH)),
     expandedEvents: joinLines(fitScreenLines(expandedEventLines, EXPANDED_LINES)),
     expandedTasks: joinLines(fitScreenLines(expandedTaskLines, EXPANDED_LINES)),
   }
@@ -226,8 +231,7 @@ export function buildLivePayload(date = new Date()): WidgetPayload {
 export function buildDefaultPayload(): WidgetPayload {
   return {
     date: '12/19 토',
-    cardEvents: '09:00 회의',
-    cardTasks: '□ 우유 사기',
+    cardBody: '09:00 회의\n\n□ 우유 사기',
     expandedEvents: '12/19 09:00 회의',
     expandedTasks: '□ 12/19 우유 사기',
   }
