@@ -40,16 +40,16 @@
         "containerName": "expandedEvents",
         "xPosition": 12,
         "yPosition": 8,
-        "width": 324,
+        "width": 248,
         "height": 252,
         "content": ""
       },
       {
         "containerID": 2,
         "containerName": "expandedTasks",
-        "xPosition": 344,
+        "xPosition": 272,
         "yPosition": 8,
-        "width": 220,
+        "width": 292,
         "height": 252,
         "content": ""
       }

@@ -61,6 +61,7 @@ function sampleTask(offsetDays: number, title: string): AgendaTask {
 
 export const sampleEvents: AgendaEvent[] = [
   sampleEvent(0, '09:00', '스탠드업'),
+  sampleEvent(0, '종일', '워크숍'),
   sampleEvent(0, '16:30', '운동'),
   sampleEvent(1, '11:00', '디자인 리뷰'),
   sampleEvent(1, '14:00', '1:1 미팅'),
@@ -86,12 +87,13 @@ export const sampleTasks: AgendaTask[] = [
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 const CARD_WIDTH = 328
-const EXPANDED_EVENTS_WIDTH = 324
-const EXPANDED_TASKS_WIDTH = 220
+const EXPANDED_EVENTS_WIDTH = 248
+const EXPANDED_TASKS_WIDTH = 292
 const CARD_EVENT_LINES = 4
 const CARD_TASK_LINES = 4
 const EXPANDED_LINES = 9
 const TASK_MARK = '□'
+const ALL_DAY_MARK = '●'
 
 export function utf8Bytes(text: string): number {
   return new TextEncoder().encode(text).length
@@ -140,12 +142,18 @@ export function formatDateLabel(date = new Date()): string {
   return `${month}/${day} ${weekday}`
 }
 
+function hasClockTime(event: AgendaEvent): boolean {
+  return Boolean(event.time) && event.time !== '종일'
+}
+
 function formatCardEventLine(event: AgendaEvent, maxWidth: number): string {
+  if (!hasClockTime(event)) return fitLine(`${ALL_DAY_MARK} ${event.title}`.trim(), maxWidth)
   return fitLine(`${event.time} ${event.title}`.trim(), maxWidth)
 }
 
 function formatExpandedEventLine(event: AgendaEvent, maxWidth: number): string {
-  return fitLine(`${event.date} ${event.time} ${event.title}`.trim(), maxWidth)
+  const time = hasClockTime(event) ? ` ${event.time}` : ''
+  return fitLine(`${event.date}${time} ${event.title}`.trim(), maxWidth)
 }
 
 function formatCardTaskLine(task: AgendaTask, maxWidth: number): string {
@@ -185,13 +193,17 @@ export function buildPayload(
   date = new Date(),
 ): WidgetPayload {
   const todayKey = seoulDateKey(date)
-  const todayEvents = events.filter((event) => event.dateKey === todayKey)
+  const todayEvents = events
+    .filter((event) => event.dateKey === todayKey)
+    .sort((left, right) => Number(hasClockTime(left)) - Number(hasClockTime(right)))
   const todayTasks = tasks.filter((task) => task.dateKey <= todayKey)
   const upcomingTasks = tasks.filter((task) => task.dateKey >= todayKey)
-  const cardEventLines = (todayEvents.length ? todayEvents : [{ date: '', dateKey: todayKey, time: '', title: '오늘 일정 없음' }])
-    .map((event) => (event.time ? formatCardEventLine(event, CARD_WIDTH) : fitLine(event.title, CARD_WIDTH)))
-  const expandedEventLines = (events.length ? events : [{ date: '', dateKey: todayKey, time: '', title: '다가오는 일정 없음' }])
-    .map((event) => (event.time ? formatExpandedEventLine(event, EXPANDED_EVENTS_WIDTH) : fitLine(event.title, EXPANDED_EVENTS_WIDTH)))
+  const cardEventLines = todayEvents.length
+    ? todayEvents.map((event) => formatCardEventLine(event, CARD_WIDTH))
+    : [fitLine('오늘 일정 없음', CARD_WIDTH)]
+  const expandedEventLines = events.length
+    ? events.map((event) => formatExpandedEventLine(event, EXPANDED_EVENTS_WIDTH))
+    : [fitLine('다가오는 일정 없음', EXPANDED_EVENTS_WIDTH)]
   const cardTaskLines = (todayTasks.length ? todayTasks : [{ date: '', dateKey: todayKey, title: '할 일 없음', overdue: false }])
     .map((task) => (task.date ? formatCardTaskLine(task, CARD_WIDTH) : fitLine(task.title, CARD_WIDTH)))
   const expandedTaskLines = (upcomingTasks.length ? upcomingTasks : [{ date: '', dateKey: todayKey, title: '다가오는 할 일 없음', overdue: false }])

@@ -148,7 +148,7 @@ function renderSettings(agenda: TodayResponse): void {
   badgeEl.textContent = agenda.source === 'google' ? 'Google 연결됨' : '연결 필요'
   dateEl.textContent = agenda.payload.date
   eventsEl.innerHTML = agenda.events.length
-    ? agenda.events.map((event) => `<li><span>${escapeHtml(`${event.date} ${event.time}`)}</span>${escapeHtml(event.title)}</li>`).join('')
+    ? agenda.events.map((event) => `<li><span>${escapeHtml(event.time && event.time !== '종일' ? `${event.date} ${event.time}` : event.date)}</span>${escapeHtml(event.title)}</li>`).join('')
     : '<li>다가오는 일정 없음</li>'
   tasksEl.innerHTML = agenda.tasks.length
     ? agenda.tasks.map((task) => `<li class="${task.overdue ? 'overdue' : ''}"><span>${escapeHtml(task.date)}</span>${task.overdue ? '기한 지남 · ' : ''}${escapeHtml(task.title)}</li>`).join('')
