@@ -1,0 +1,104 @@
+{
+  "card": {
+    "containerTotalNum": 5,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "date",
+        "xPosition": 12,
+        "yPosition": 8,
+        "width": 328,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 2,
+        "containerName": "eventsTitle",
+        "xPosition": 12,
+        "yPosition": 40,
+        "width": 328,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "cardEvents",
+        "xPosition": 12,
+        "yPosition": 68,
+        "width": 328,
+        "height": 84,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "tasksTitle",
+        "xPosition": 12,
+        "yPosition": 160,
+        "width": 328,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "cardTasks",
+        "xPosition": 12,
+        "yPosition": 192,
+        "width": 328,
+        "height": 84,
+        "content": ""
+      }
+    ],
+    "imageObject": []
+  },
+  "expanded": {
+    "containerTotalNum": 5,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "date",
+        "xPosition": 16,
+        "yPosition": 8,
+        "width": 544,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 2,
+        "containerName": "eventsTitle",
+        "xPosition": 16,
+        "yPosition": 44,
+        "width": 264,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "expandedEvents",
+        "xPosition": 16,
+        "yPosition": 76,
+        "width": 264,
+        "height": 196,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "tasksTitle",
+        "xPosition": 296,
+        "yPosition": 44,
+        "width": 264,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "expandedTasks",
+        "xPosition": 296,
+        "yPosition": 76,
+        "width": 264,
+        "height": 196,
+        "content": ""
+      }
+    ],
+    "imageObject": []
+  }
+}

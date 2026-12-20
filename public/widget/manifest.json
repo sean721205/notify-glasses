@@ -1,0 +1,44 @@
+{
+  "layout": "layout.json",
+  "icon": "icon.png",
+  "config": {},
+  "interval": { "seconds": 300 },
+  "data": {
+    "interval": 300,
+    "endpoint": "https://example.com/widget",
+    "request": {
+      "method": "GET",
+      "url": "https://example.com/widget"
+    },
+    "responseMap": {
+      "date": "$.date",
+      "cardEvents": "$.cardEvents",
+      "cardTasks": "$.cardTasks",
+      "eventsTitle": "$.eventsTitle",
+      "tasksTitle": "$.tasksTitle",
+      "expandedEvents": "$.expandedEvents",
+      "expandedTasks": "$.expandedTasks"
+    }
+  },
+  "defaultData": {
+    "config": {},
+    "response": {
+      "date": "12/19 토",
+      "cardEvents": "09:00 회의",
+      "cardTasks": "- 우유 사기",
+      "eventsTitle": "일정",
+      "tasksTitle": "할 일",
+      "expandedEvents": "09:00 회의",
+      "expandedTasks": "- 우유 사기"
+    }
+  },
+  "bindings": {
+    "date": { "from": "data.date" },
+    "cardEvents": { "from": "data.cardEvents" },
+    "cardTasks": { "from": "data.cardTasks" },
+    "eventsTitle": { "from": "data.eventsTitle" },
+    "tasksTitle": { "from": "data.tasksTitle" },
+    "expandedEvents": { "from": "data.expandedEvents" },
+    "expandedTasks": { "from": "data.expandedTasks" }
+  }
+}

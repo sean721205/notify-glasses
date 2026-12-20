@@ -1,0 +1,9 @@
+node_modules
+dist
+*.ehpk
+.DS_Store
+.env
+.data
+widget-preview-qr.png
+kakao-reply/
+kakao-reply-backup-v0.3.3-all-alerts-calendar/

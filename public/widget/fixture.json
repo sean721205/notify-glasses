@@ -1,0 +1,12 @@
+{
+  "config": {},
+  "response": {
+    "date": "12/19 토",
+    "cardEvents": "09:00 스탠드업\n11:00 디자인 리뷰\n14:00 1:1 미팅",
+    "cardTasks": "- 우유 사기\n- PR 리뷰\n! 어제 보고서",
+    "eventsTitle": "일정 4",
+    "tasksTitle": "할 일 3",
+    "expandedEvents": "09:00 스탠드업\n11:00 디자인 리뷰\n14:00 1:1 미팅\n16:30 운동",
+    "expandedTasks": "- 우유 사기\n- PR 리뷰\n! 어제 보고서"
+  }
+}
