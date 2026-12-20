@@ -16,17 +16,17 @@
         "containerName": "cardEvents",
         "xPosition": 12,
         "yPosition": 40,
-        "width": 328,
-        "height": 112,
+        "width": 156,
+        "height": 224,
         "content": ""
       },
       {
         "containerID": 3,
         "containerName": "cardTasks",
-        "xPosition": 12,
-        "yPosition": 164,
-        "width": 328,
-        "height": 112,
+        "xPosition": 180,
+        "yPosition": 40,
+        "width": 160,
+        "height": 224,
         "content": ""
       }
     ],
