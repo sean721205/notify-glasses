@@ -1,0 +1,115 @@
+{
+  "layout": "layout.json",
+  "icon": "icon.png",
+  "config": {},
+  "interval": {
+    "seconds": 60
+  },
+  "data": {
+    "interval": 60,
+    "endpoint": "http://127.0.0.1:8790/widget",
+    "request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:8790/widget"
+    },
+    "responseMap": {
+      "cardHeader": "$.cardHeader",
+      "cardRow1": "$.cardRow1",
+      "cardRow2": "$.cardRow2",
+      "cardRow3": "$.cardRow3",
+      "cardRow4": "$.cardRow4",
+      "cardIcon1": "$.cardIcon1",
+      "cardIcon2": "$.cardIcon2",
+      "cardIcon3": "$.cardIcon3",
+      "cardIcon4": "$.cardIcon4",
+      "expandedHeader": "$.expandedHeader",
+      "expandedRow1": "$.expandedRow1",
+      "expandedRow2": "$.expandedRow2",
+      "expandedRow3": "$.expandedRow3",
+      "expandedRow4": "$.expandedRow4",
+      "expandedIcon1": "$.expandedIcon1",
+      "expandedIcon2": "$.expandedIcon2",
+      "expandedIcon3": "$.expandedIcon3",
+      "expandedIcon4": "$.expandedIcon4"
+    }
+  },
+  "defaultData": {
+    "config": {},
+    "response": {
+      "cardHeader": "알림",
+      "cardRow1": "샘플",
+      "cardRow2": "",
+      "cardRow3": "",
+      "cardRow4": "",
+      "cardIcon1": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAQklEQVR4nGNgGJZg29dt/8nBRBtOicNoZjhRZtDdAvSwJcQn2QJywMBaQKklJCVVmuUDdEvI9MxwNXwUjIJRMEQBAJK4tkFKI2voAAAAAElFTkSuQmCC",
+      "cardIcon2": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAGElEQVR4nO3BAQ0AAADCoPdP7ewBFAAANwkYAAHw0wEXAAAAAElFTkSuQmCC",
+      "cardIcon3": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAGElEQVR4nO3BAQ0AAADCoPdP7ewBFAAANwkYAAHw0wEXAAAAAElFTkSuQmCC",
+      "cardIcon4": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAGElEQVR4nO3BAQ0AAADCoPdP7ewBFAAANwkYAAHw0wEXAAAAAElFTkSuQmCC",
+      "expandedHeader": "알림",
+      "expandedRow1": "샘플",
+      "expandedRow2": "",
+      "expandedRow3": "",
+      "expandedRow4": "",
+      "expandedIcon1": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAQklEQVR4nGNgGJZg29dt/8nBRBtOicNoZjhRZtDdAvSwJcQn2QJywMBaQKklJCVVmuUDdEvI9MxwNXwUjIJRMEQBAJK4tkFKI2voAAAAAElFTkSuQmCC",
+      "expandedIcon2": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAGElEQVR4nO3BAQ0AAADCoPdP7ewBFAAANwkYAAHw0wEXAAAAAElFTkSuQmCC",
+      "expandedIcon3": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAGElEQVR4nO3BAQ0AAADCoPdP7ewBFAAANwkYAAHw0wEXAAAAAElFTkSuQmCC",
+      "expandedIcon4": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAGElEQVR4nO3BAQ0AAADCoPdP7ewBFAAANwkYAAHw0wEXAAAAAElFTkSuQmCC"
+    }
+  },
+  "bindings": {
+    "cardHeader": {
+      "from": "data.cardHeader"
+    },
+    "cardRow1": {
+      "from": "data.cardRow1"
+    },
+    "cardRow2": {
+      "from": "data.cardRow2"
+    },
+    "cardRow3": {
+      "from": "data.cardRow3"
+    },
+    "cardRow4": {
+      "from": "data.cardRow4"
+    },
+    "cardIcon1": {
+      "from": "data.cardIcon1"
+    },
+    "cardIcon2": {
+      "from": "data.cardIcon2"
+    },
+    "cardIcon3": {
+      "from": "data.cardIcon3"
+    },
+    "cardIcon4": {
+      "from": "data.cardIcon4"
+    },
+    "expandedHeader": {
+      "from": "data.expandedHeader"
+    },
+    "expandedRow1": {
+      "from": "data.expandedRow1"
+    },
+    "expandedRow2": {
+      "from": "data.expandedRow2"
+    },
+    "expandedRow3": {
+      "from": "data.expandedRow3"
+    },
+    "expandedRow4": {
+      "from": "data.expandedRow4"
+    },
+    "expandedIcon1": {
+      "from": "data.expandedIcon1"
+    },
+    "expandedIcon2": {
+      "from": "data.expandedIcon2"
+    },
+    "expandedIcon3": {
+      "from": "data.expandedIcon3"
+    },
+    "expandedIcon4": {
+      "from": "data.expandedIcon4"
+    }
+  }
+}

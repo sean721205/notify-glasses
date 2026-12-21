@@ -1,0 +1,29 @@
+{
+  "name": "notify-widget",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "tsx server/prod.ts",
+    "pack": "npm run build && node scripts/write-manifest.mjs && evenhub pack app.json dist --sdk-ver 0.0.16 -o notify.ehpk",
+    "icon": "node scripts/generate-icons.mjs",
+    "bridge": "powershell -ExecutionPolicy Bypass -File android-bridge/build-apk.ps1"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "@evenrealities/pretext": "^0.1.4",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.3.1",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "typescript": "^5.7.0",
+    "vite": "^5.4.0"
+  }
+}

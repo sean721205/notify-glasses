@@ -1,0 +1,22 @@
+{
+  "package_id": "com.evenrealities.notify",
+  "edition": "202601",
+  "name": "알림",
+  "version": "0.1.0",
+  "min_sdk_version": "0.0.16",
+  "min_app_version": "2.5.0",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "놓친 알림 서버에서 위젯 데이터를 가져옵니다.",
+      "whitelist": [
+        "https://notify-glasses.onrender.com"
+      ]
+    }
+  ],
+  "supported_languages": [
+    "ko",
+    "en"
+  ]
+}

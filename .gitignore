@@ -7,3 +7,12 @@ dist
 widget-preview-qr.png
 kakao-reply/
 kakao-reply-backup-v0.3.3-all-alerts-calendar/
+notify/node_modules
+notify/dist
+notify/.data
+notify/NotifyBridge.apk
+notify/NotifyBridge.apk.idsig
+notify/android-bridge/build
+notify/android-bridge/notify-bridge.jks
+notify/*.ehpk
+notify/.env

@@ -1,0 +1,23 @@
+{
+  "config": {},
+  "response": {
+    "cardHeader": "놓친 알림 5",
+    "cardRow1": "김민수  2분\n지금 어디야?",
+    "cardRow2": "디자인팀  8분\n시안 확인 부탁",
+    "cardRow3": "! 부재중  12분\n010-1234-2211",
+    "cardRow4": "회사메일  21분\n회의록 공유",
+    "cardIcon1": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAQklEQVR4nGNgGJZg29dt/8nBRBtOicNoZjhRZtDdAvSwJcQn2QJywMBaQKklJCVVmuUDdEvI9MxwNXwUjIJRMEQBAJK4tkFKI2voAAAAAElFTkSuQmCC",
+    "cardIcon2": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAW0lEQVR4nGNgGCpg29dt/0GYZgYjY5oZTBUL8BlMkQXEGEyWBaQYTJIF5BhMlAWkGECSBeS4iCrBQ4pviTIcXTNNDEc2hJDhZBmMz0K6lDlD03CqGzwKRsHgAQARkorw5EjKqQAAAABJRU5ErkJggg==",
+    "cardIcon3": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAT0lEQVR4nGNgGDZg29dt/5ExVfWjS5JqCUH9NLeAoBfJsASvIlINJ1o/tXxAHYWU6CFFA9m+JkYjJUGKYQA+TJbhxFpCkeGjYBSMglEAAQDK6iJQZ9WLOAAAAABJRU5ErkJggg==",
+    "cardIcon4": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAWElEQVR4nGNgGAWkgG1ft/2nBiZoAaUOxKsAmSbVcIJ6kSVJsYRofeiSxFhCkh5skvg0kKoepyQpBpFlAbocqb4iTpLIZEyRBcSAgbeApkXFKBgFo4A2AADYP/MBtT4gowAAAABJRU5ErkJggg==",
+    "expandedHeader": "놓친 알림 5",
+    "expandedRow1": "김민수 · 카톡  2분\n지금 어디야? 회의 끝나면 연락해",
+    "expandedRow2": "디자인팀 · 텔레그램  8분\n시안 올렸어요. 확인 부탁드려요",
+    "expandedRow3": "! 부재중 전화  12분\n010-1234-2211",
+    "expandedRow4": "회사메일 · 이메일  21분\n회의록 공유드립니다",
+    "expandedIcon1": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAQklEQVR4nGNgGJZg29dt/8nBRBtOicNoZjhRZtDdAvSwJcQn2QJywMBaQKklJCVVmuUDdEvI9MxwNXwUjIJRMEQBAJK4tkFKI2voAAAAAElFTkSuQmCC",
+    "expandedIcon2": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAW0lEQVR4nGNgGCpg29dt/0GYZgYjY5oZTBUL8BlMkQXEGEyWBaQYTJIF5BhMlAWkGECSBeS4iCrBQ4pviTIcXTNNDEc2hJDhZBmMz0K6lDlD03CqGzwKRsHgAQARkorw5EjKqQAAAABJRU5ErkJggg==",
+    "expandedIcon3": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAT0lEQVR4nGNgGDZg29dt/5ExVfWjS5JqCUH9NLeAoBfJsASvIlINJ1o/tXxAHYWU6CFFA9m+JkYjJUGKYQA+TJbhxFpCkeGjYBSMglEAAQDK6iJQZ9WLOAAAAABJRU5ErkJggg==",
+    "expandedIcon4": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAWElEQVR4nGNgGAWkgG1ft/2nBiZoAaUOxKsAmSbVcIJ6kSVJsYRofeiSxFhCkh5skvg0kKoepyQpBpFlAbocqb4iTpLIZEyRBcSAgbeApkXFKBgFo4A2AADYP/MBtT4gowAAAABJRU5ErkJggg=="
+  }
+}
