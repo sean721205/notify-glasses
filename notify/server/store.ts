@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { classifyNotification, isMissedCall } from '../src/classify'
+import { classifyNotification, isCalendarOrTask, isMissedCall } from '../src/classify'
 import { buildPayload, sampleItems } from '../src/payload'
 import type { InboxState, NotifyItem, RawNotification } from '../src/types'
 
@@ -20,7 +20,9 @@ function loadFromDisk(): StoredInbox {
     const parsed = JSON.parse(readFileSync(STORE_PATH, 'utf8')) as StoredInbox
     return {
       updatedAt: Number(parsed.updatedAt) || 0,
-      items: Array.isArray(parsed.items) ? parsed.items.map(normalizeRaw).filter(Boolean) as RawNotification[] : [],
+      items: Array.isArray(parsed.items)
+        ? parsed.items.map(normalizeRaw).filter((item): item is RawNotification => item !== null && !isCalendarOrTask(item))
+        : [],
     }
   } catch {
     return { updatedAt: 0, items: [] }
@@ -66,7 +68,9 @@ function decorate(item: RawNotification): NotifyItem {
 }
 
 export function ingestNotifications(rawItems: unknown[]): InboxState {
-  const incoming = rawItems.map(normalizeRaw).filter((item): item is RawNotification => item !== null)
+  const incoming = rawItems
+    .map(normalizeRaw)
+    .filter((item): item is RawNotification => item !== null && !isCalendarOrTask(item))
   memory = {
     updatedAt: Date.now(),
     items: incoming

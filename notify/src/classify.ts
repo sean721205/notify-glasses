@@ -33,8 +33,35 @@ const CALL = new Set([
 const KIMI = new Set(['com.moonshot.kimichat'])
 const GROK = new Set(['ai.x.grok'])
 
+const CALENDAR_TASK_PACKAGES = new Set([
+  'com.google.android.calendar',
+  'com.android.calendar',
+  'com.samsung.android.calendar',
+  'com.google.android.apps.tasks',
+  'com.samsung.android.app.reminder',
+  'com.microsoft.todos',
+  'com.todoist',
+  'com.todoist.android.Todoist',
+  'com.ticktick.task',
+  'com.any.do',
+  'com.anydo',
+])
+
 function haystack(item: RawNotification): string {
   return `${item.packageName} ${item.appName} ${item.title} ${item.sender}`.toLowerCase()
+}
+
+export function isCalendarOrTask(item: Pick<RawNotification, 'packageName' | 'appName' | 'category'>): boolean {
+  const pkg = item.packageName.trim()
+  const lower = pkg.toLowerCase()
+  const category = item.category.trim().toLowerCase()
+  if (category === 'event' || category === 'reminder') return true
+  if (CALENDAR_TASK_PACKAGES.has(pkg)) return true
+  return lower.includes('calendar')
+    || lower.includes('.tasks')
+    || lower.includes('todo')
+    || lower.includes('reminder')
+    || lower.includes('ticktick')
 }
 
 export function classifyNotification(item: RawNotification): NotifyKind {

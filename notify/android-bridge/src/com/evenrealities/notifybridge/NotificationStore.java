@@ -154,13 +154,18 @@ public final class NotificationStore {
     }
 
     public synchronized List<Item> snapshot() {
-        return new ArrayList<>(items);
+        List<Item> visible = new ArrayList<>();
+        for (Item item : items) {
+            if (!CalendarTaskFilter.matches(item)) visible.add(item);
+        }
+        return visible;
     }
 
     public synchronized String toJsonString() {
         try {
             JSONArray arr = new JSONArray();
             for (Item item : items) {
+                if (CalendarTaskFilter.matches(item)) continue;
                 JSONObject obj = new JSONObject();
                 obj.put("id", item.id);
                 obj.put("packageName", item.packageName);

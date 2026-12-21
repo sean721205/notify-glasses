@@ -27,7 +27,18 @@ public class NotifyListenerService extends NotificationListenerService {
             "com.google.android.gms",
             "com.sec.android.app.launcher",
             "com.samsung.android.app.smartcapture",
-            "com.samsung.android.honeyboard"
+            "com.samsung.android.honeyboard",
+            "com.google.android.calendar",
+            "com.android.calendar",
+            "com.samsung.android.calendar",
+            "com.google.android.apps.tasks",
+            "com.samsung.android.app.reminder",
+            "com.microsoft.todos",
+            "com.todoist",
+            "com.todoist.android.Todoist",
+            "com.ticktick.task",
+            "com.any.do",
+            "com.anydo"
     ));
 
     private final ConcurrentHashMap<String, String> appLabelCache = new ConcurrentHashMap<>();
@@ -85,13 +96,16 @@ public class NotifyListenerService extends NotificationListenerService {
         if ((notification.flags & Notification.FLAG_FOREGROUND_SERVICE) != 0) return;
 
         String category = notification.category == null ? "" : notification.category;
+        if (CalendarTaskFilter.matches(pkg, category)) return;
         boolean isCall = Notification.CATEGORY_CALL.equals(category)
                 || Notification.CATEGORY_MISSED_CALL.equals(category);
         if (!isCall && (notification.flags & Notification.FLAG_ONGOING_EVENT) != 0) return;
         if (Notification.CATEGORY_PROGRESS.equals(category)
                 || Notification.CATEGORY_SERVICE.equals(category)
                 || Notification.CATEGORY_TRANSPORT.equals(category)
-                || Notification.CATEGORY_SYSTEM.equals(category)) {
+                || Notification.CATEGORY_SYSTEM.equals(category)
+                || Notification.CATEGORY_EVENT.equals(category)
+                || Notification.CATEGORY_REMINDER.equals(category)) {
             return;
         }
 
@@ -135,7 +149,13 @@ public class NotifyListenerService extends NotificationListenerService {
 
     private boolean shouldIgnore(String pkg) {
         if (IGNORED_PACKAGES.contains(pkg)) return true;
-        return pkg.startsWith("com.evenrealities.") || pkg.startsWith("com.even.");
+        if (pkg.startsWith("com.evenrealities.") || pkg.startsWith("com.even.")) return true;
+        String lower = pkg.toLowerCase();
+        return lower.contains("calendar")
+                || lower.contains(".tasks")
+                || lower.contains("todo")
+                || lower.contains("reminder")
+                || lower.contains("ticktick");
     }
 
     private String resolveAppLabel(String pkg) {
