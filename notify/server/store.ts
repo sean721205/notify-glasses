@@ -133,6 +133,6 @@ export function readInbox(useSampleIfEmpty: boolean): InboxState {
     source: 'waiting',
     updatedAt: memory.updatedAt,
     items: [],
-    payload: buildPayload([], '브리지 연결 대기'),
+    payload: buildPayload([], '알림 없음'),
   }
 }
