@@ -9,23 +9,40 @@ const MAX_ITEMS = 40
 
 type StoredInbox = {
   updatedAt: number
+  clearedBefore: number
   items: RawNotification[]
 }
 
 let memory: StoredInbox = loadFromDisk()
 
+function envClearedBefore(): number {
+  return Number(process.env.NOTIFY_CLEARED_BEFORE) || 0
+}
+
+function clearedBefore(): number {
+  return Math.max(memory.clearedBefore || 0, envClearedBefore())
+}
+
+function isPast(item: RawNotification): boolean {
+  return item.timestamp <= clearedBefore()
+}
+
 function loadFromDisk(): StoredInbox {
   try {
-    if (!existsSync(STORE_PATH)) return { updatedAt: 0, items: [] }
+    if (!existsSync(STORE_PATH)) return { updatedAt: 0, clearedBefore: envClearedBefore(), items: [] }
     const parsed = JSON.parse(readFileSync(STORE_PATH, 'utf8')) as StoredInbox
+    const cutoff = Math.max(Number(parsed.clearedBefore) || 0, envClearedBefore())
     return {
       updatedAt: Number(parsed.updatedAt) || 0,
+      clearedBefore: cutoff,
       items: Array.isArray(parsed.items)
-        ? parsed.items.map(normalizeRaw).filter((item): item is RawNotification => item !== null && !isCalendarOrTask(item))
+        ? parsed.items
+          .map(normalizeRaw)
+          .filter((item): item is RawNotification => item !== null && !isCalendarOrTask(item) && item.timestamp > cutoff)
         : [],
     }
   } catch {
-    return { updatedAt: 0, items: [] }
+    return { updatedAt: 0, clearedBefore: envClearedBefore(), items: [] }
   }
 }
 
@@ -70,9 +87,10 @@ function decorate(item: RawNotification): NotifyItem {
 export function ingestNotifications(rawItems: unknown[]): InboxState {
   const incoming = rawItems
     .map(normalizeRaw)
-    .filter((item): item is RawNotification => item !== null && !isCalendarOrTask(item))
+    .filter((item): item is RawNotification => item !== null && !isCalendarOrTask(item) && !isPast(item))
   memory = {
     updatedAt: Date.now(),
+    clearedBefore: clearedBefore(),
     items: incoming
       .sort((a, b) => b.timestamp - a.timestamp)
       .slice(0, MAX_ITEMS),
@@ -81,9 +99,20 @@ export function ingestNotifications(rawItems: unknown[]): InboxState {
   return readInbox(false)
 }
 
+export function clearInbox(before = Date.now()): InboxState {
+  memory = {
+    updatedAt: Date.now(),
+    clearedBefore: Math.max(before, clearedBefore()),
+    items: [],
+  }
+  persist()
+  return readInbox(false)
+}
+
 export function readInbox(useSampleIfEmpty: boolean): InboxState {
-  if (memory.items.length > 0) {
-    const items = memory.items.map(decorate)
+  const visible = memory.items.filter((item) => !isCalendarOrTask(item) && !isPast(item))
+  if (visible.length > 0) {
+    const items = visible.map(decorate)
     return {
       source: 'live',
       updatedAt: memory.updatedAt,

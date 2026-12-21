@@ -95,7 +95,7 @@ function renderInbox(inbox: InboxState): void {
   if (!badgeEl || !noteEl || !listEl) return
 
   badgeEl.textContent = inbox.source === 'live'
-    ? '놓친 알림'
+    ? '알림'
     : inbox.source === 'sample'
       ? '샘플 미리보기'
       : '연결 대기'

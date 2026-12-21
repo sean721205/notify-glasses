@@ -17,7 +17,7 @@ const widgetUrl = publicBase
   : 'http://127.0.0.1:8790/widget'
 
 const sample = {
-  cardHeader: '놓친 알림 5',
+  cardHeader: '알림 5',
   cardRow1: '김민수  2분\n지금 어디야?',
   cardRow2: '디자인팀  8분\n시안 확인 부탁',
   cardRow3: '! 부재중  12분\n010-1234-2211',
@@ -26,7 +26,7 @@ const sample = {
   cardIcon2: icons.telegram,
   cardIcon3: icons.call,
   cardIcon4: icons.email,
-  expandedHeader: '놓친 알림 5',
+  expandedHeader: '알림 5',
   expandedRow1: '김민수 · 카톡  2분\n지금 어디야? 회의 끝나면 연락해',
   expandedRow2: '디자인팀 · 텔레그램  8분\n시안 올렸어요. 확인 부탁드려요',
   expandedRow3: '! 부재중 전화  12분\n010-1234-2211',

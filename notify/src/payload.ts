@@ -75,7 +75,7 @@ function formatRow(item: NotifyItem | undefined, width: number, expanded: boolea
 }
 
 function formatHeader(count: number, width: number, date = new Date()): string {
-  const left = count > 0 ? `놓친 알림 ${count}` : '놓친 알림'
+  const left = count > 0 ? `알림 ${count}` : '알림'
   return joinMeta(left, formatDateLabel(date), width)
 }
 
@@ -105,7 +105,7 @@ function emptyPayload(message: string, date = new Date()): WidgetPayload {
 
 export function buildPayload(
   items: NotifyItem[],
-  emptyMessage = '놓친 알림 없음',
+  emptyMessage = '알림 없음',
   now = Date.now(),
 ): WidgetPayload {
   const latest = [...items].sort((a, b) => b.timestamp - a.timestamp)

@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { networkInterfaces } from 'node:os'
-import { ingestNotifications, readInbox } from './store'
+import { clearInbox, ingestNotifications, readInbox } from './store'
 
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.statusCode = status
@@ -108,6 +108,16 @@ export async function handleNotifyRequest(
       ingestUrl: `http://${lanAddress()}:${port}/api/ingest`,
       widgetUrl: `http://${lanAddress()}:${port}/api/widget`,
     })
+    return true
+  }
+
+  if (req.method === 'POST' && path === '/api/clear') {
+    if (!authorize(req, url)) {
+      sendJson(res, 401, { ok: false, error: 'unauthorized' })
+      return true
+    }
+    const inbox = clearInbox()
+    sendJson(res, 200, { ok: true, count: inbox.items.length, updatedAt: inbox.updatedAt })
     return true
   }
 

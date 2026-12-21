@@ -29,7 +29,7 @@ public final class WidgetPayload {
             root.put("expandedHeader", headerExpanded);
 
             if (items.isEmpty()) {
-                putEmpty(root, "놓친 알림 없음");
+                putEmpty(root, "알림 없음");
                 return root.toString();
             }
 
@@ -66,7 +66,7 @@ public final class WidgetPayload {
     }
 
     private static String header(int count, int width) {
-        String left = count > 0 ? "놓친 알림 " + count : "놓친 알림";
+        String left = count > 0 ? "알림 " + count : "알림";
         return join(left, dateLabel(), width);
     }
 

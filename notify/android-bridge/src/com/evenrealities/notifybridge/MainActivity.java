@@ -122,7 +122,7 @@ public class MainActivity extends Activity implements NotificationStore.Listener
         root.addView(hint);
 
         TextView listHeader = new TextView(this);
-        listHeader.setText("놓친 알림");
+        listHeader.setText("알림");
         listHeader.setTextColor(Color.parseColor("#CCCCCC"));
         listHeader.setTextSize(14);
         listHeader.setTypeface(Typeface.DEFAULT_BOLD);
@@ -155,7 +155,7 @@ public class MainActivity extends Activity implements NotificationStore.Listener
         List<NotificationStore.Item> list = NotificationStore.get().snapshot();
         if (list.isEmpty()) {
             TextView empty = new TextView(this);
-            empty.setText("놓친 알림이 없습니다.");
+            empty.setText("알림이 없습니다.");
             empty.setTextColor(Color.parseColor("#888888"));
             empty.setPadding(dp(4), dp(8), dp(4), dp(8));
             messagesContainer.addView(empty);

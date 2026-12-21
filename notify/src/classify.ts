@@ -51,17 +51,38 @@ function haystack(item: RawNotification): string {
   return `${item.packageName} ${item.appName} ${item.title} ${item.sender}`.toLowerCase()
 }
 
-export function isCalendarOrTask(item: Pick<RawNotification, 'packageName' | 'appName' | 'category'>): boolean {
+export function isCalendarOrTask(
+  item: Pick<RawNotification, 'packageName' | 'appName' | 'category'> & Partial<Pick<RawNotification, 'title' | 'sender' | 'text'>>,
+): boolean {
   const pkg = item.packageName.trim()
   const lower = pkg.toLowerCase()
   const category = item.category.trim().toLowerCase()
   if (category === 'event' || category === 'reminder') return true
   if (CALENDAR_TASK_PACKAGES.has(pkg)) return true
-  return lower.includes('calendar')
+  if (
+    lower.includes('calendar')
     || lower.includes('.tasks')
     || lower.includes('todo')
     || lower.includes('reminder')
     || lower.includes('ticktick')
+  ) {
+    return true
+  }
+
+  const names = `${item.appName} ${item.title ?? ''} ${item.sender ?? ''}`.toLowerCase()
+  const body = `${names} ${item.text ?? ''}`.toLowerCase()
+  if (
+    names.includes('google calendar')
+    || names.includes('캘린더')
+    || names.includes('google tasks')
+    || names.includes('microsoft to do')
+    || names.includes('todoist')
+  ) {
+    return true
+  }
+  return body.includes('google calendar에서')
+    || body.includes('예정된 일정이 있습니다')
+    || (body.includes('google calendar') && (body.includes('일정') || body.includes('초대') || body.includes('알림:')))
 }
 
 export function classifyNotification(item: RawNotification): NotifyKind {

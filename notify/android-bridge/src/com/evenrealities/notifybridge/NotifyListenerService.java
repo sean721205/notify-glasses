@@ -142,6 +142,8 @@ public class NotifyListenerService extends NotificationListenerService {
             title = "부재중 전화";
         }
 
+        if (CalendarTaskFilter.matches(pkg, category, appName, title, sender, text)) return;
+
         long posted = sbn.getPostTime() > 0 ? sbn.getPostTime() : System.currentTimeMillis();
         NotificationStore.get().add(sbn.getKey(), pkg, appName, sender, title, text, category, posted);
         BridgeHttpService.ensureStarted(this);

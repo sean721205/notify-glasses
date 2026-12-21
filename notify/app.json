@@ -9,7 +9,7 @@
   "permissions": [
     {
       "name": "network",
-      "desc": "놓친 알림 서버에서 위젯 데이터를 가져옵니다.",
+      "desc": "알림 서버에서 위젯 데이터를 가져옵니다.",
       "whitelist": [
         "https://notify-glasses.onrender.com"
       ]
